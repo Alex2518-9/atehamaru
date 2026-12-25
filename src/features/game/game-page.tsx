@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { AnswerActions } from "./components/answer-actions";
 import { GameFinished } from "./components/game-finished";
-import { GameFooter } from "./components/game-footer";
 import { GameHeader } from "./components/game-header";
 import { GameInstructions } from "./components/game-instructions";
 import { GameIntro } from "./components/game-intro";
@@ -20,8 +19,10 @@ export default function GamePage() {
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const playAgainRef = useRef<HTMLButtonElement>(null);
   const previousPhaseRef = useRef(game.phase);
-  const readerName = game.players[game.readerIndex] || `PLAYER ${game.readerIndex + 1}`;
-  const guesserName = game.players[game.guesserIndex] || `PLAYER ${game.guesserIndex + 1}`;
+  const readerName =
+    game.players[game.readerIndex] || `PLAYER ${game.readerIndex + 1}`;
+  const guesserName =
+    game.players[game.guesserIndex] || `PLAYER ${game.guesserIndex + 1}`;
   const announcement =
     game.phase === "reader"
       ? `Round ${game.round + 1} of ${game.deckSize}. Reader's turn. Choose yes or no.`
@@ -32,20 +33,23 @@ export default function GamePage() {
           : `Game complete. ${game.winner}`;
 
   /** Restores keyboard focus when a phase change replaces the active control. */
-  useEffect(function restoreKeyboardFocus() {
-    if (game.phase === "result") {
-      nextButtonRef.current?.focus();
-    } else if (game.phase === "finished") {
-      playAgainRef.current?.focus();
-    } else if (
-      game.phase === "reader" &&
-      (game.round > 0 || previousPhaseRef.current === "finished")
-    ) {
-      firstChoiceRef.current?.focus();
-    }
+  useEffect(
+    function restoreKeyboardFocus() {
+      if (game.phase === "result") {
+        nextButtonRef.current?.focus();
+      } else if (game.phase === "finished") {
+        playAgainRef.current?.focus();
+      } else if (
+        game.phase === "reader" &&
+        (game.round > 0 || previousPhaseRef.current === "finished")
+      ) {
+        firstChoiceRef.current?.focus();
+      }
 
-    previousPhaseRef.current = game.phase;
-  }, [game.phase, game.round]);
+      previousPhaseRef.current = game.phase;
+    },
+    [game.phase, game.round],
+  );
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-10 min-[1000px]:px-14 max-[700px]:max-w-lg max-[700px]:px-3.5">
@@ -109,8 +113,6 @@ export default function GamePage() {
           </div>
         </section>
       )}
-
-      <GameFooter />
     </main>
   );
 }
