@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f4f6f1;
+  --ink: #202c27;
+  --muted: #5f6b63;
+  --green: #23644e;
+  --green-dark: #194d3d;
+  --orange: #e8875c;
+  --line: #e3e9e2;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-green: var(--green);
+  --color-green-dark: var(--green-dark);
+  --color-orange: var(--orange);
+  --color-line: var(--line);
+  --color-yes-hover-border: var(--green);
+  --color-yes-hover-surface: #f1f5ef;
+  --color-yes-icon-surface: #e8efe7;
+  --color-answer-helper: var(--muted);
+  --color-no-hover-border: var(--color-round-result-negative);
+  --color-no-hover-surface: #fbf2ed;
+  --color-no-icon-surface: #f5e8e1;
+  --color-no-icon: #ba7255;
+  --color-scoreboard-active-border: #d6e5d7;
+  --color-scoreboard-active-surface: #f0f6ef;
+  --color-scoreboard-role: var(--muted);
+  --color-turn-kicker: var(--muted);
+  --color-reader-marker: #85a589;
+  --color-guesser-marker: #e49b78;
+  --color-score-meta: var(--muted);
+  --color-round-label: var(--muted);
+  --color-progress-track: #eae9e2;
+  --color-progress-fill: var(--green);
+  --color-control-border: #829086;
+  --color-instruction-icon-border: #a4a69d;
+  --color-instruction-icon: #85887e;
+  --color-instruction-text: var(--muted);
+  --color-instruction-emphasis: #575b53;
+  --color-category-surface: #e9eee7;
+  --color-category-text: #536c56;
+  --color-language-toggle: #73776e;
+  --color-card-foreground: #fcfbf5;
+  --color-card-ornament: #f8f7f2;
+  --color-card-meta: #faf8ed;
+  --color-card-hint: var(--muted);
+  --color-guesser-turn-surface: #f4e7df;
+  --color-guesser-turn-icon: #ba7152;
+  --color-reader-turn-surface: #eee9df;
+  --color-reader-turn-icon: #8b7655;
+  --color-round-result-muted: var(--muted);
+  --color-round-result-negative: #8a4932;
+  --color-header-muted: var(--muted);
+  --color-header-indicator: #719778;
+  --color-footer-muted: var(--muted);
+  --color-card-front-start: #245e49;
+  --color-card-front-end: #174b3a;
+  --color-card-back-start: #365e72;
+  --color-card-back-end: #29495d;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: Georgia, "Times New Roman", serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(219, 235, 221, 0.52), transparent 35%),
+    var(--paper);
+  color: var(--ink);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+.statement-card {
+  position: relative;
+  isolation: isolate;
+  perspective: 1000px;
+  background:
+    radial-gradient(ellipse at 90% 5%, rgba(124, 175, 132, 0.22), transparent 38%),
+    linear-gradient(145deg, var(--color-card-front-start), var(--color-card-front-end));
+  box-shadow: 0 18px 38px rgba(31, 77, 58, 0.19), 0 3px 8px rgba(31, 77, 58, 0.08);
+  transition: background-color 280ms ease, transform 280ms ease;
+}
+
+.statement-card:hover {
+  transform: translateY(-2px);
+}
+
+.statement-card.is-flipped {
+  background:
+    radial-gradient(ellipse at 90% 5%, rgba(142, 188, 212, 0.22), transparent 38%),
+    linear-gradient(145deg, var(--color-card-back-start), var(--color-card-back-end));
+}
+
+.card-inner {
+  transform-style: preserve-3d;
+  transition: transform 560ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.card-inner.show-japanese {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
